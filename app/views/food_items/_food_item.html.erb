@@ -1,6 +1,9 @@
 <div id="food_item_<%= food_item.id %>" class="bg-white rounded-md p-4 shadow-md">
-  <span class="font-bold"><%= food_item.name %></span>
-  <span class="text-sm text-gray-500"><%= food_item.quantity %></span>
+  <p class="font-bold mb-2"><%= food_item.description %></p>
+  <div>
+    <span class="text-sm text-gray-500"><%= food_item.name.presence %></span>
+    <span class="text-sm text-gray-500"><%= food_item.quantity.presence %></span>
+  </div>
   <%= link_to "Edit", edit_food_item_path(food_item), class: "text-blue-500 hover:text-blue-700" %>
   <%= link_to "Delete", food_item_path(food_item), data: { turbo_method: :delete }, class: "text-red-500 hover:text-red-700" %>
 </div>

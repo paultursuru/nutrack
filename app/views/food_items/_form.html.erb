@@ -1,11 +1,7 @@
 <%= form_with model: food_item, url: food_item.new_record? ? food_items_path : food_item_path(food_item) do |form| %>
-  <div class="mb-4">
-    <%= form.label :name %>
-    <%= form.text_field :name, required: true, autofocus: true, autocomplete: "name", class: "border-2 border-gray-300 rounded-md p-2" %>
-  </div>
-  <div class="mb-4">
-    <%= form.label :quantity %>
-    <%= form.number_field :quantity, required: true, autocomplete: "quantity", class: "border-2 border-gray-300 rounded-md p-2" %>
+  <div class="mb-4 flex flex-col">
+    <%= form.label :description %>
+    <%= form.text_area :description, required: true, autofocus: true, autocomplete: "description", class: "border-2 border-gray-300 rounded-md p-2" %>
   </div>
   <div class="mb-4">
     <%= form.submit food_item.new_record? ? "Create Food Item" : "Update Food Item", class: "bg-blue-500 text-white rounded-md p-2" %>
