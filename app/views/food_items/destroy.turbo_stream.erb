@@ -1,0 +1,6 @@
+<%= turbo_stream.remove "food_item_#{@food_item.id}" %>
+<% if @food_items.empty? %>
+  <%= turbo_stream.update "main_content" do %>
+    <%= render 'food_items/food_items', food_items: @food_items %>
+  <% end %>
+<% end %>

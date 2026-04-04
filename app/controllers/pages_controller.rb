@@ -1,4 +1,5 @@
 class PagesController < ApplicationController
-  
-  def home; end
+  def home
+    @food_items = Current.user.food_items
+  end
 end

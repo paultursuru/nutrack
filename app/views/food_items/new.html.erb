@@ -1,0 +1,7 @@
+<%= turbo_frame_tag "main_content" do %>
+  <div class="text-2xl font-bold">Add a new food item</div>
+
+  <%= turbo_frame_tag "food_item_form" do %>
+    <%= render "form", food_item: @food_item %>
+  <% end %>
+<% end %>
