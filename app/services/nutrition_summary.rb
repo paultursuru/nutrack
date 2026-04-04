@@ -30,4 +30,12 @@ class NutritionSummary
   def total_salt
     @food_items.sum(&:salt)
   end
+
+  def last_three_days_summary
+    @food_items.where(created_at: 3.days.ago..Time.current).sum(&:calories)
+  end
+
+  def last_three_days_average
+    last_three_days_summary / 3
+  end
 end

@@ -4,7 +4,7 @@ class FoodItem < ApplicationRecord
   # validates :quantity, presence: true
   validates :description, presence: true
 
-  after_create :enrich_from_description
+  after_save :enrich_from_description
 
   def method_missing(method_name, *args)
     if nutrition_data&.key?(method_name.to_s)
