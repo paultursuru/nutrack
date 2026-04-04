@@ -16,4 +16,10 @@ Rails.application.routes.draw do
   root "pages#home"
 
   resources :food_items
+  resources :pages, only: [] do
+    collection do
+      get :edit_caloric_profile
+      patch :update_caloric_profile
+    end
+  end
 end

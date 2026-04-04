@@ -1,8 +1,3 @@
-<div class="flex justify-between items-center mb-4">
-  <h1 class="text-3xl font-bold underline">Nutrition Tracker</h1>
-  <%= link_to "Add Food Item", new_food_item_path, class: "bg-blue-500 text-white rounded-md p-2", data: { turbo_frame: "main_content" } %>
-</div>
-
 <%= turbo_frame_tag "main_content" do %>
   <%= render 'pages/nutrition_facts_and_items', nutrition_summary: @nutrition_summary, food_items: @food_items %>
 <% end %>

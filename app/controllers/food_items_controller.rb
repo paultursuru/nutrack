@@ -14,7 +14,7 @@ class FoodItemsController < ApplicationController
       @food_items = Current.user.food_items.order(created_at: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
-        format.turbo_stream
+        format.turbo_stream { render "shared/refresh_main" }
         format.html { redirect_to root_path }
       end
     else
@@ -32,7 +32,7 @@ class FoodItemsController < ApplicationController
       @food_items = Current.user.food_items.order(created_at: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
-        format.turbo_stream
+        format.turbo_stream { render "shared/refresh_main" }
         format.html { redirect_to root_path }
       end
     else
@@ -46,7 +46,7 @@ class FoodItemsController < ApplicationController
       @food_items = Current.user.food_items.order(created_at: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
-        format.turbo_stream
+        format.turbo_stream { render "shared/refresh_main" }
         format.html { redirect_to root_path }
       end
     else

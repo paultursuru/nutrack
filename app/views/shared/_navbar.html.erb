@@ -1,0 +1,14 @@
+<nav class="flex justify-between items-center py-2 px-4 rounded-full bg-white/50 backdrop-blur-sm shadow-md m-2">
+  <ul class="flex gap-4">
+    <li><%= link_to "NuTrack", root_path, class: "hover:text-blue-700 font-bold text-lg" %></li>
+  </ul>
+  <ul class="flex items-center gap-4">
+    <% if authenticated? %>
+      <li><%= link_to "Edit Profile", edit_caloric_profile_pages_path, class: "underline p-2", data: { turbo_frame: "main_content" } %></li>
+      <li><%= link_to "Sign out", session_path, method: :delete, class: "underline p-2 text-red-500" %></li>
+    <% else %>
+      <li><%= link_to "Sign up", sign_up_path %></li>
+      <li><%= link_to "Sign in", new_session_path %></li>
+    <% end %>
+  </ul>
+</nav>

@@ -3,7 +3,8 @@
     <%= form.label :description %>
     <%= form.text_area :description, required: true, autofocus: true, autocomplete: "description", class: "border-2 border-gray-300 rounded-md p-2" %>
   </div>
-  <div class="mb-4">
+  <div class="mb-4 flex gap-2">
     <%= form.submit food_item.new_record? ? "Create Food Item" : "Update Food Item", class: "bg-blue-500 text-white rounded-md p-2" %>
+    <%= link_to "Cancel", root_path, class: "bg-gray-500 text-white rounded-md p-2", target: "_top" %>
   </div>
 <% end %>

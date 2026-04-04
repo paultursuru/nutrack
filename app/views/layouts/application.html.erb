@@ -20,24 +20,12 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+    <%= javascript_importmap_tags %>
   </head>
 
   <body class="bg-slate-100">
     <header>
-      <nav class="flex justify-between items-center py-2 px-4 rounded-full bg-white/50 backdrop-blur-sm shadow-md m-2">
-        <ul class="flex gap-4">
-          <li><%= link_to "NuTrack", root_path, class: "text-blue-500 hover:text-blue-700 font-bold text-lg" %></li>
-        </ul>
-        <ul class="flex gap-4">
-          <% if authenticated? %>
-            <li><%= link_to "Sign out", session_path, method: :delete %></li>
-          <% else %>
-            <li><%= link_to "Sign up", sign_up_path %></li>
-            <li><%= link_to "Sign in", new_session_path %></li>
-          <% end %>
-        </ul>
-      </nav>
+<%= render "shared/navbar" %>
     </header>
     <main class="p-4 max-w-[90%] mx-auto min-h-[calc(100vh-100px)]">
       <%= yield %>

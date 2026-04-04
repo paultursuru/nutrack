@@ -1,16 +1,33 @@
 <div class="w-3/4 space-y-4">
   <h2 class="text-2xl font-bold mb-4">Nutrition Summary</h2>
-  <div class="bg-white rounded-md p-4 shadow-md">
-    <p class="text-sm text-gray-500">Last 3 days summary: <%= nutrition_summary.last_three_days_summary %> kcal</p>
-    <p class="text-sm text-gray-500">Last 3 days average: <%= nutrition_summary.last_three_days_average %> kcal/day</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric needs: <%= Current.user.daily_caloric_needs %> kcal</p>
+      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric intake: <%= nutrition_summary.calories_today %> kcal</p>
+      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric deficit: <%= Current.user.daily_caloric_needs - nutrition_summary.calories_today %> kcal</p>
+    </div>
+    <div class="bg-white rounded-md p-4 shadow-md">
+      <p>Last 3 days</p>
+      <p class="text-sm text-gray-500">Calories today: <%= nutrition_summary.calories_today %> kcal</p>
+      <p class="text-sm text-gray-500">Calories yesterday: <%= nutrition_summary.calories_yesterday %> kcal</p>
+      <p class="text-sm text-gray-500">Calories two days ago: <%= nutrition_summary.calories_two_days_ago %> kcal</p>
+      <p class="text-sm text-gray-500 mt-2 border-t border-gray-400 pt-2">Total last 3 days: <%= nutrition_summary.last_three_days_summary %> kcal</p>
+      <p class="text-sm text-gray-500">Average last 3 days: <%= nutrition_summary.last_three_days_average %> kcal/day</p>
+    </div>
+    <div class="bg-white rounded-md p-4 shadow-md">
+      <p>Total</p>
+      <p class="text-sm text-gray-500">Total calories: <%= nutrition_summary.total_calories %> kcal</p>
+      <p class="text-sm text-gray-500">Total proteins: <%= nutrition_summary.total_proteins %> g</p>
+      <p class="text-sm text-gray-500">Total carbohydrates: <%= nutrition_summary.total_carbohydrates %> g</p>
+      <p class="text-sm text-gray-500">Total fat: <%= nutrition_summary.total_fat %> g</p>
+      <p class="text-sm text-gray-500">Total fiber: <%= nutrition_summary.total_fiber %> g</p>
+      <p class="text-sm text-gray-500">Total sugar: <%= nutrition_summary.total_sugar %> g</p>
+      <p class="text-sm text-gray-500">Total salt: <%= nutrition_summary.total_salt %> g</p>
+    </div>
   </div>
+
   <div class="bg-white rounded-md p-4 shadow-md">
-    <p class="text-sm text-gray-500">Total calories: <%= nutrition_summary.total_calories %> kcal</p>
-    <p class="text-sm text-gray-500">Total proteins: <%= nutrition_summary.total_proteins %> g</p>
-    <p class="text-sm text-gray-500">Total carbohydrates: <%= nutrition_summary.total_carbohydrates %> g</p>
-    <p class="text-sm text-gray-500">Total fat: <%= nutrition_summary.total_fat %> g</p>
-    <p class="text-sm text-gray-500">Total fiber: <%= nutrition_summary.total_fiber %> g</p>
-    <p class="text-sm text-gray-500">Total sugar: <%= nutrition_summary.total_sugar %> g</p>
-    <p class="text-sm text-gray-500">Total salt: <%= nutrition_summary.total_salt %> g</p>
+    <p class="text-sm text-gray-500">Calories per day last 30 days:</p>
+    <%= line_chart nutrition_summary.calories_per_day_last_30_days %>
   </div>
 </div>
