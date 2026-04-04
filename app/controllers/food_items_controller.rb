@@ -4,6 +4,10 @@ class FoodItemsController < ApplicationController
     @nutrition_summary = NutritionSummary.new(food_items: @food_items)
   end
 
+  def show
+    @food_item = Current.user.food_items.find(params[:id])
+  end
+
   def new
     @food_item = Current.user.food_items.new
   end
