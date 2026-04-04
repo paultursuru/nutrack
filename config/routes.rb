@@ -22,4 +22,6 @@ Rails.application.routes.draw do
       patch :update_caloric_profile
     end
   end
+
+  mount MissionControl::Jobs::Engine, at: "/jobs"
 end

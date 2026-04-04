@@ -70,7 +70,8 @@ end
 
 gem "ruby_llm", "~> 1.14"
 
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
 gem "groupdate"
 gem "chartkick"
 
+gem "mission_control-jobs"

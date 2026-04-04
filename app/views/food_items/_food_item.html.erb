@@ -12,7 +12,7 @@
     <% food_item.nutrition_data&.each do |key, value| %>
       <div class="flex justify-between border-b border-gray-200 pb-1">
         <span class="text-sm text-gray-500"><%= key.humanize %></span>
-        <span class="text-sm text-gray-500"><%= value %><%= key == "calories" ? " kcal" : " g" %></span>
+        <span class="text-sm text-gray-500"><%= adapt_unit(key, value) %></span>
       </div>
     <% end %>
 

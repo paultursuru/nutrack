@@ -21,8 +21,17 @@ default: &default
 
 
 development:
-  <<: *default
-  database: nutrack_development
+  primary:
+    <<: *default
+    database: nutrack_development
+  queue:
+    <<: *default
+    database: nutrack_development_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: nutrack_development_cable
+    migrations_paths: db/cable_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

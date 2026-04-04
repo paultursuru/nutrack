@@ -1,3 +1,5 @@
+<%= turbo_stream_from [ Current.user, "food_items" ] %>
+
 <%= turbo_frame_tag "main_content" do %>
   <%= render 'pages/nutrition_facts_and_items', nutrition_summary: @nutrition_summary, food_items: @food_items %>
 <% end %>

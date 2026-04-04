@@ -3,60 +3,48 @@ class NutritionSummary
     @food_items = food_items
   end
 
-  def total_calories
-    @food_items.sum(&:calories).round(2)
-  end
-
-  def total_proteins
-    @food_items.sum(&:proteins).round(2)
-  end
-
-  def total_carbohydrates
-    @food_items.sum(&:carbohydrates).round(2)
-  end
-
-  def total_fat
-    @food_items.sum(&:fat).round(2)
-  end
-
-  def total_fiber
-    @food_items.sum(&:fiber).round(2)
-  end
-
-  def total_sugar
-    @food_items.sum(&:sugar).round(2)
-  end
-
-  def total_salt
-    @food_items.sum(&:salt).round(2)
+  def total(key_item:, date_range: Time.current.beginning_of_day..Time.current.end_of_day)
+    @food_items.where(created_at: date_range).sum(nutrition_sql(key_item)).round(2)
   end
 
   def last_three_days_summary
-    @food_items.where(created_at: 3.days.ago..Time.current).sum(&:calories).round(2)
+    @food_items.where(created_at: 3.days.ago..Time.current).sum(nutrition_sql("calories")).round(2)
   end
 
   def last_three_days_average
-    last_three_days_summary / 3
+    return 0 if last_three_days_summary.zero?
+
+    (last_three_days_summary / 3).round(2)
   end
 
   def calories_today
-    @food_items.where(created_at: Date.today.beginning_of_day..Date.today.end_of_day).sum(&:calories).round(2)
+    total(key_item: :calories, date_range: Date.today.beginning_of_day..Date.today.end_of_day)
   end
 
   def calories_yesterday
-    @food_items.where(created_at: Date.yesterday.beginning_of_day..Date.yesterday.end_of_day).sum(&:calories).round(2)
+    total(key_item: :calories, date_range: Date.yesterday.beginning_of_day..Date.yesterday.end_of_day)
   end
 
   def calories_two_days_ago
-    @food_items.where(created_at: 2.days.ago.beginning_of_day..2.days.ago.end_of_day).sum(&:calories).round(2)
+    total(key_item: :calories, date_range: 2.days.ago.beginning_of_day..2.days.ago.end_of_day)
   end
 
   def calories_per_day_last_30_days
     @food_items
-      .unscope(:order)
-      .where(created_at: 30.days.ago..Time.current)
-      .group_by_day(:created_at)
-      .sum(Arel.sql("(nutrition_data->>'calories')::numeric"))
-      .transform_keys { |date| date.strftime("%d/%m/%Y") }
+              .unscope(:order)
+              .where(created_at: 30.days.ago..Time.current)
+              .group_by_day(:created_at)
+              .sum(nutrition_sql("calories"))
+              .transform_keys { |date| date.strftime("%d/%m/%Y") }
+  end
+
+  def total_in_grams(key_item:, date_range: Time.current.beginning_of_day..Time.current.end_of_day)
+    total(key_item: key_item, date_range: date_range) / 1_000.0
+  end
+
+  private
+
+  def nutrition_sql(key)
+    Arel.sql("COALESCE((nutrition_data->>'#{key}')::numeric, 0)")
   end
 end

@@ -1,7 +1,7 @@
 <div class="w-1/4 overflow-y-auto max-h-[calc(100vh-200px)]">
   <div class="flex justify-between items-center mb-4">
     <h2 class="text-2xl font-bold">Food Items</h2>
-    <%= link_to "Add Food", new_food_item_path, class: "underline p-2", data: { turbo_frame: "main_content" } %>
+    <%= link_to "Add Food", new_food_item_path, class: "underline px-2", data: { turbo_frame: "main_content" } %>
   </div>
   <% if food_items.empty? %>
   <p class="text-gray-500">No food items found</p>

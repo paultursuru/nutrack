@@ -4,13 +4,15 @@ class FoodItem < ApplicationRecord
   # validates :quantity, presence: true
   validates :description, presence: true
 
-  after_save :enrich_from_description
+  after_save :enrich_from_description_later, if: :description_previously_changed?
+
+  broadcasts_refreshes_to ->(food_item) { [ food_item.user, "food_items" ] }
 
   def method_missing(method_name, *args)
     if nutrition_data&.key?(method_name.to_s)
       nutrition_data[method_name.to_s]
     else
-      super
+      0
     end
   end
 
@@ -20,16 +22,7 @@ class FoodItem < ApplicationRecord
 
   private
 
-  def enrich_from_description
-    response = NutritionAgent.new.ask(description)
-    data = response.content
-    update_columns(
-      name: data["name"],
-      quantity: data["quantity"],
-      unit: data["unit"] || "g",
-      nutrition_data: data.except("name", "quantity", "unit")
-    )
-  rescue RubyLLM::Error => e
-    Rails.logger.error("NutritionAgent failed for FoodItem##{id}: #{e.message}")
+  def enrich_from_description_later
+    EnrichFoodItemJob.perform_later(id)
   end
 end
