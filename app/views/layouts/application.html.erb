@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Nutrack" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Nutrack">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="bg-slate-100">
+    <header>
+      <nav class="flex justify-between items-center py-2 px-4 rounded-full bg-white/50 backdrop-blur-sm shadow-md m-2">
+        <ul class="flex gap-4">
+          <li><%= link_to "NuTrack", root_path, class: "text-blue-500 hover:text-blue-700 font-bold text-lg" %></li>
+        </ul>
+        <ul class="flex gap-4">
+          <% if authenticated? %>
+            <li><%= link_to "Sign out", session_path, method: :delete %></li>
+          <% else %>
+            <li><%= link_to "Sign up", sign_up_path %></li>
+            <li><%= link_to "Sign in", new_session_path %></li>
+          <% end %>
+        </ul>
+      </nav>
+    </header>
+    <main class="p-4 max-w-[90%] mx-auto min-h-[calc(100vh-100px)]">
+      <%= yield %>
+    </main>
+    <footer class="text-center text-sm text-gray-500 py-2">
+      <p>© 2026 NuTrack. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+<%= tag.div(flash[:alert], class: "text-red-500") if flash[:alert] %>
+<%= tag.div(flash[:notice], class: "text-green-500") if flash[:notice] %>
+
+<%= form_with url: session_path do |form| %>
+  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "border-2 border-gray-300 rounded-md p-2" %><br>
+  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "border-2 border-gray-300 rounded-md p-2" %><br>
+  <%= form.submit "Sign in", class: "bg-blue-500 text-white rounded-md p-2" %>
+<% end %>
+<br>
+
+<%= link_to "Forgot password?", new_password_path, class: "text-blue-500" %>
