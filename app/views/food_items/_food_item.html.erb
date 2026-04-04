@@ -1,28 +1,33 @@
-<div id="food_item_<%= food_item.id %>" class="bg-white rounded-md p-4 shadow-md group relative">
+<div id="food_item_<%= food_item.id %>" class="bg-white rounded-xl shadow-md group relative overflow-hidden">
   <div class="flex flex-col gap-1">
-    <div class="mb-1 flex justify-between gap-2 items-center">
-      <span class="text-md font-bold text-gray-700"><%= link_to food_item.name.presence, food_item_path(food_item), data: { turbo_frame: "main_content" } %></span>
-      <span class="text-sm font-bold text-gray-700 w-max whitespace-nowrap"><%= food_item.quantity.presence %> g</span>
+    <%= link_to food_item_path(food_item), data: { turbo_frame: "main_content" } do %>
+      <div class="mb-1 flex justify-between gap-2 items-center bg-fuchsia-300 hover:bg-fuchsia-400 transition-all duration-300 text-white px-4 py-2">
+        <span class="text-md font-bold"><%= food_item.name.presence || food_item.description.presence&.truncate(10) %></span>
+      </div>
+    <% end %>
+    <div class="flex justify-between items-center gap-2 px-4">
+      <span class="text-sm font-bold text-gray-700"><%= food_item.quantity.presence %> g</span>
+      <span class="text-sm text-gray-700"><%= food_item.created_at.strftime("%d/%m/%Y") %></span>
     </div>
-    <p class="text-sm text-gray-400"><%= food_item.created_at.strftime("%d/%m/%Y") %></p>
   </div>
-  <div class="flex flex-col border-t border-gray-200 pt-2 h-0 opacity-0 group-hover:max-h-[200px] group-hover:min-h-[200px] overflow-y-scroll group-hover:opacity-100 transition-all duration-300 overflow-hidden">
-    <p class="text-sm text-gray-500 mb-2"><%= food_item.description %></p>
+  <div class="flex flex-col border-t border-gray-200 pt-2 h-0 opacity-0 group-hover:max-h-[200px] group-hover:min-h-[200px] overflow-y-scroll group-hover:opacity-100 transition-all duration-300 overflow-hidden group-hover:mb-12 group-hover:mt-2 px-4">
+    <p class="text-sm text-gray-500 mb-2"><%= food_item.description.presence&.truncate(40) || "No description provided." %></p>
     <p class="text-sm text-gray-500 mb-2">Nutrition data:</p>
     <div class="flex justify-between border-b border-gray-200 pb-1">
       <span class="text-sm text-gray-500">Calories</span>
-      <span class="text-sm text-gray-500"><%= adapt_unit("calories", food_item.nutrition_data["calories"]) %></span>
+      <span class="text-sm text-gray-500"><%= adapt_unit("calories", food_item.nutrition_data.present? ? food_item.nutrition_data["calories"] : 0) %></span>
     </div>
-    <% food_item.nutrition_data.except("calories").sort_by { |key, value| value }.reverse.each do |key, value| %>
-      <div class="flex justify-between border-b border-gray-200 pb-1">
-        <span class="text-sm text-gray-500"><%= key.humanize %></span>
-        <span class="text-sm text-gray-500"><%= adapt_unit(key, value) %></span>
-      </div>
+    <% if food_item.nutrition_data.present? %>
+      <% food_item.nutrition_data.except("calories").sort_by { |key, value| value }.reverse.each do |key, value| %>
+        <div class="flex justify-between border-b border-gray-200 pb-1">
+          <span class="text-sm text-gray-500"><%= key.humanize %></span>
+          <span class="text-sm text-gray-500"><%= adapt_unit(key, value) %></span>
+        </div>
+      <% end %>
     <% end %>
-
     <div class="flex justify-between mt-2 gap-2 absolute bottom-0 left-0 right-0 bg-white p-2">
-      <%= link_to "Edit", edit_food_item_path(food_item), class: "text-blue-500 hover:text-blue-700" %>
-      <%= link_to "Delete", food_item_path(food_item), data: { turbo_method: :delete }, class: "text-red-500 hover:text-red-700" %>
+      <%= link_to "Edit", edit_food_item_path(food_item), class: "text-emerald-500 hover:text-emerald-700" %>
+      <%= link_to "Delete", food_item_path(food_item), data: { turbo_method: :delete }, class: "text-pink-500 hover:text-pink-700" %>
     </div>
   </div>
 </div>

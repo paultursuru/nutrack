@@ -61,6 +61,6 @@ class FoodItemsController < ApplicationController
 
   private
     def food_item_params
-      params.expect(food_item: [ :description ])
+      params.expect(food_item: [ :description, :nutrition_label ])
     end
 end

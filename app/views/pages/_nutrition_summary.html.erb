@@ -1,34 +1,47 @@
 <div class="w-3/4 space-y-4">
-  <h2 class="text-2xl font-bold mb-4">Nutrition Summary</h2>
+  <h2 class="text-2xl font-bold mb-4 text-white">Nutrition Summary</h2>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div class="col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric needs: <%= Current.user.daily_caloric_needs %> kcal</p>
-      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric intake: <%= nutrition_summary.calories_today %> kcal</p>
-      <p class="bg-white rounded-md p-4 shadow-md">Daily caloric deficit: <%= Current.user.daily_caloric_needs - nutrition_summary.calories_today %> kcal</p>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <p class="text-md font-bold text-blue-500 px-4 py-2 bg-blue-100">Daily caloric needs</p>
+        <p class="text-xl font-bold px-4 py-2"><%= Current.user.daily_caloric_needs %> kcal</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <p class="text-md font-bold text-green-500 px-4 py-2 bg-green-100">Daily caloric intake</p>
+        <p class="text-xl font-bold px-4 py-2"><%= nutrition_summary.calories_today %> kcal</p>
+      </div>
+      <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <p class="text-md font-bold text-red-500 px-4 py-2 bg-red-100">Daily caloric deficit</p>
+        <p class="text-xl font-bold px-4 py-2"><%= Current.user.daily_caloric_needs - nutrition_summary.calories_today %> kcal</p>
+      </div>
     </div>
-    <div class="bg-white rounded-md p-4 shadow-md">
-      <p>Last 3 days</p>
-      <p class="text-sm text-gray-500">Calories today: <%= nutrition_summary.calories_today %> kcal</p>
-      <p class="text-sm text-gray-500">Calories yesterday: <%= nutrition_summary.calories_yesterday %> kcal</p>
-      <p class="text-sm text-gray-500">Calories two days ago: <%= nutrition_summary.calories_two_days_ago %> kcal</p>
-      <p class="text-sm text-gray-500 mt-2 border-t border-gray-400 pt-2">Total last 3 days: <%= nutrition_summary.last_three_days_summary %> kcal</p>
-      <p class="text-sm text-gray-500">Average last 3 days: <%= nutrition_summary.last_three_days_average %> kcal/day</p>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <p class="text-md font-bold text-violet-500 px-4 py-2 bg-violet-100">Calories last 3 days</p>
+      <div class="flex flex-col gap-1 px-4 py-2">
+        <p class="text-sm text-gray-500">Today: <%= nutrition_summary.calories_today %> kcal</p>
+        <p class="text-sm text-gray-500">Yesterday: <%= nutrition_summary.calories_yesterday %> kcal</p>
+        <p class="text-sm text-gray-500">Two days ago: <%= nutrition_summary.calories_two_days_ago %> kcal</p>
+        <p class="text-sm text-gray-500 mt-2 border-t border-gray-400 pt-2">Total: <%= nutrition_summary.last_three_days_summary %> kcal</p>
+        <p class="text-sm text-gray-500">Average: <%= nutrition_summary.last_three_days_average %> kcal/day</p>
+      </div>
     </div>
-    <div class="bg-white rounded-md p-4 shadow-md">
-      <p>Total</p>
-      <p class="text-sm text-gray-500">Total calories: <%= adapt_unit(:calories, nutrition_summary.total(key_item: :calories)) %></p>
-      <p class="text-sm text-gray-500">Total proteins: <%= adapt_unit(:proteins, nutrition_summary.total_in_grams(key_item: :proteins)) %></p>
-      <p class="text-sm text-gray-500">Total carbohydrates: <%= adapt_unit(:carbohydrates, nutrition_summary.total_in_grams(key_item: :carbohydrates)) %></p>
-      <p class="text-sm text-gray-500">Total fat: <%= adapt_unit(:fat, nutrition_summary.total_in_grams(key_item: :fat)) %></p>
-      <p class="text-sm text-gray-500">Total saturated fat: <%= adapt_unit(:saturated_fat, nutrition_summary.total_in_grams(key_item: :saturated_fat)) %></p>
-      <p class="text-sm text-gray-500">Total fiber: <%= adapt_unit(:fiber, nutrition_summary.total_in_grams(key_item: :fiber)) %></p>
-      <p class="text-sm text-gray-500">Total sugar: <%= adapt_unit(:sugar, nutrition_summary.total_in_grams(key_item: :sugar)) %></p>
-      <p class="text-sm text-gray-500">Total salt: <%= adapt_unit(:salt, nutrition_summary.total_in_grams(key_item: :salt)) %></p>
-      <p class="text-sm text-gray-500">Total iron: <%= adapt_unit(:iron, nutrition_summary.total(key_item: :iron)) %></p>
-      <p class="text-sm text-gray-500">Total calcium: <%= adapt_unit(:calcium, nutrition_summary.total(key_item: :calcium)) %></p>
-      <p class="text-sm text-gray-500">Total potassium: <%= adapt_unit(:potassium, nutrition_summary.total(key_item: :potassium)) %></p>
-      <p class="text-sm text-gray-500">Total vitamin A: <%= adapt_unit(:vitamin_a, nutrition_summary.total(key_item: :vitamin_a)) %></p>
-      <p class="text-sm text-gray-500">Total vitamin C: <%= adapt_unit(:vitamin_c, nutrition_summary.total(key_item: :vitamin_c)) %></p>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <p class="text-md font-bold text-gray-500 px-4 py-2 bg-gray-100">Total</p>
+      <div class="flex flex-col gap-1 px-4 py-2">
+        <p class="text-sm text-gray-500">Total calories: <%= adapt_unit(:calories, nutrition_summary.total(key_item: :calories)) %></p>
+        <p class="text-sm text-gray-500">Total proteins: <%= adapt_unit(:proteins, nutrition_summary.total_in_grams(key_item: :proteins)) %></p>
+        <p class="text-sm text-gray-500">Total carbohydrates: <%= adapt_unit(:carbohydrates, nutrition_summary.total_in_grams(key_item: :carbohydrates)) %></p>
+        <p class="text-sm text-gray-500">Total fat: <%= adapt_unit(:fat, nutrition_summary.total_in_grams(key_item: :fat)) %></p>
+        <p class="text-sm text-gray-500">Total saturated fat: <%= adapt_unit(:saturated_fat, nutrition_summary.total_in_grams(key_item: :saturated_fat)) %></p>
+        <p class="text-sm text-gray-500">Total fiber: <%= adapt_unit(:fiber, nutrition_summary.total_in_grams(key_item: :fiber)) %></p>
+        <p class="text-sm text-gray-500">Total sugar: <%= adapt_unit(:sugar, nutrition_summary.total_in_grams(key_item: :sugar)) %></p>
+        <p class="text-sm text-gray-500">Total salt: <%= adapt_unit(:salt, nutrition_summary.total_in_grams(key_item: :salt)) %></p>
+        <p class="text-sm text-gray-500">Total iron: <%= adapt_unit(:iron, nutrition_summary.total(key_item: :iron)) %></p>
+        <p class="text-sm text-gray-500">Total calcium: <%= adapt_unit(:calcium, nutrition_summary.total(key_item: :calcium)) %></p>
+        <p class="text-sm text-gray-500">Total potassium: <%= adapt_unit(:potassium, nutrition_summary.total(key_item: :potassium)) %></p>
+        <p class="text-sm text-gray-500">Total vitamin A: <%= adapt_unit(:vitamin_a, nutrition_summary.total(key_item: :vitamin_a)) %></p>
+        <p class="text-sm text-gray-500">Total vitamin C: <%= adapt_unit(:vitamin_c, nutrition_summary.total(key_item: :vitamin_c)) %></p>
+      </div>
     </div>
   </div>
 

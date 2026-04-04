@@ -1,8 +1,19 @@
 class EnrichFoodItemJob < ApplicationJob
   retry_on RubyLLM::Error, wait: 5.seconds, attempts: 3
 
+  NUTRITION_KEYWORDS = /\b(kcal|kj|lipides|glucides|protéines|fibres|sel|calories|énergie|graisses?\s+saturées|gras\s+saturés)\b/i
+
   def perform(food_item_id)
     food_item = FoodItem.find(food_item_id)
+
+    if food_item.description.match?(NUTRITION_KEYWORDS)
+      enrich_from_label(food_item)
+    else
+      enrich_from_ciqual(food_item)
+    end
+  end
+
+  def enrich_from_ciqual(food_item)
     ciqual_results = CiqualSearchTool.new.execute(query: food_item.description)
 
     response = NutritionAgent.new.ask(build_prompt(food_item.description, ciqual_results))
@@ -10,6 +21,23 @@ class EnrichFoodItemJob < ApplicationJob
 
     quantity = data["quantity"].to_i
     nutrition_data = extract_nutrition(ciqual_results, data["ciqual_item_index"], quantity)
+
+    food_item.update!(
+      name: data["name"],
+      quantity: quantity,
+      unit: "g",
+      nutrition_data: nutrition_data
+    )
+  end
+
+  def enrich_from_label(food_item)
+    response = NutritionLabelAgent.new.ask(build_label_prompt(food_item))
+    data = response.content
+
+    quantity = data["quantity"].to_i
+    ratio = quantity / 100.0
+    nutrition_per_100g = data.except("name", "quantity")
+    nutrition_data = nutrition_per_100g.transform_values { |v| (v.to_f * ratio).round(4) }
 
     food_item.update!(
       name: data["name"],
@@ -28,6 +56,11 @@ class EnrichFoodItemJob < ApplicationJob
     return {} unless chosen
 
     NutrientConverter.new(ciqual_nutrients: chosen, quantity: quantity).convert
+  end
+
+  def build_label_prompt(food_item)
+    parts = []
+    parts << "Description et valeurs nutritionnelles de l'emballage : #{food_item.description}"
   end
 
   def build_prompt(description, ciqual_data)

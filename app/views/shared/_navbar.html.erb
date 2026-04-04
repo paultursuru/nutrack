@@ -1,14 +1,14 @@
-<nav class="max-w-[1200px] w-full mx-auto flex justify-between items-center py-2 px-4 rounded-full bg-white/50 backdrop-blur-sm shadow-md my-4">
+<nav class="max-w-[1200px] w-full mx-auto flex justify-between items-center py-2 px-4 rounded-full bg-violet-900/70 backdrop-blur-sm shadow-md my-4">
   <ul class="flex gap-4">
-    <li><%= link_to "NuTrack", root_path, class: "hover:text-blue-700 font-bold text-lg" %></li>
+    <li><%= link_to "NuTrack", root_path, class: "text-white hover:text-violet-400 font-bold text-lg" %></li>
   </ul>
   <ul class="flex items-center gap-4">
     <% if authenticated? %>
-      <li><%= link_to "Edit Profile", edit_caloric_profile_pages_path, class: "underline p-2", data: { turbo_frame: "main_content" } %></li>
-      <li><%= link_to "Sign out", session_path, method: :delete, class: "underline p-2 text-red-500" %></li>
+      <li><%= link_to "Edit Profile", edit_caloric_profile_pages_path, class: "p-2 text-white hover:text-violet-400", data: { turbo_frame: "main_content" } %></li>
+      <li><%= link_to "Sign out", session_path, method: :delete, class: "p-2 text-pink-400 hover:text-pink-500" %></li>
     <% else %>
-      <li><%= link_to "Sign up", sign_up_path %></li>
-      <li><%= link_to "Sign in", new_session_path %></li>
+      <li><%= link_to "Sign up", sign_up_path, class: "p-2 text-white hover:text-violet-400" %></li>
+      <li><%= link_to "Sign in", new_session_path, class: "p-2 text-white hover:text-violet-400" %></li>
     <% end %>
   </ul>
 </nav>
