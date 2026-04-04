@@ -6,6 +6,18 @@ class FoodItem < ApplicationRecord
 
   after_create :enrich_from_description
 
+  def method_missing(method_name, *args)
+    if nutrition_data&.key?(method_name.to_s)
+      nutrition_data[method_name.to_s]
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(method_name, include_private = false)
+    nutrition_data&.key?(method_name.to_s) || super
+  end
+
   private
 
   def enrich_from_description

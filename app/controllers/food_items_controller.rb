@@ -1,6 +1,7 @@
 class FoodItemsController < ApplicationController
   def index
-    @food_items = Current.user.food_items
+    @food_items = Current.user.food_items.order(created_at: :desc)
+    @nutrition_summary = NutritionSummary.new(food_items: @food_items)
   end
 
   def new
@@ -10,7 +11,8 @@ class FoodItemsController < ApplicationController
   def create
     @food_item = Current.user.food_items.new(food_item_params)
     if @food_item.save
-      @food_items = Current.user.food_items
+      @food_items = Current.user.food_items.order(created_at: :desc)
+      @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to root_path }
@@ -27,7 +29,8 @@ class FoodItemsController < ApplicationController
   def update
     @food_item = Current.user.food_items.find(params[:id])
     if @food_item.update(food_item_params)
-      @food_items = Current.user.food_items
+      @food_items = Current.user.food_items.order(created_at: :desc)
+      @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to root_path }
@@ -40,7 +43,8 @@ class FoodItemsController < ApplicationController
   def destroy
     @food_item = Current.user.food_items.find(params[:id])
     if @food_item.destroy
-      @food_items = Current.user.food_items
+      @food_items = Current.user.food_items.order(created_at: :desc)
+      @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream
         format.html { redirect_to root_path }
