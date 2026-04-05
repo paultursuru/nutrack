@@ -1,0 +1,12 @@
+<%= turbo_stream_from [Current.user, "nutrition_coach"] %>
+<%= turbo_frame_tag "main_content" do %>
+  <%= link_to '← Back', root_path, target: "_top", class: "mb-2" %>
+  <div class="bg-white rounded-xl shadow-md p-4">
+    <div class="flex justify-between items-center mb-4">
+      <div class="text-2xl font-bold">Last 30 days food recap</div>
+      <%= button_to "Analyser", recap_food_items_path, 
+            class: "bg-fuchsia-500 hover:bg-fuchsia-600 text-white rounded-md px-4 py-2" %>
+    </div>
+    <div id="mistral-recap" class="prose prose-sm max-w-none text-gray-700"></div>
+  </div>
+<% end %>

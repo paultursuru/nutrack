@@ -15,7 +15,10 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "pages#home"
 
-  resources :food_items
+  resources :food_items do
+    post :recap, on: :collection
+  end
+
   resources :pages, only: [] do
     collection do
       get :edit_caloric_profile

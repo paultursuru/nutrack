@@ -75,3 +75,4 @@ gem "groupdate"
 gem "chartkick"
 
 gem "mission_control-jobs"
+gem "redcarpet"

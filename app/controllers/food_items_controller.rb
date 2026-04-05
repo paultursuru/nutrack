@@ -4,6 +4,11 @@ class FoodItemsController < ApplicationController
     @nutrition_summary = NutritionSummary.new(food_items: @food_items)
   end
 
+  def recap
+    NutritionCoachJob.perform_later(Current.user.id)
+    head :ok
+  end
+
   def show
     @food_item = Current.user.food_items.find(params[:id])
   end

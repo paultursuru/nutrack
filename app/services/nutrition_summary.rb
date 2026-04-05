@@ -35,7 +35,7 @@ class NutritionSummary
               .where(created_at: 30.days.ago..Time.current)
               .group_by_day(:created_at)
               .sum(nutrition_sql("calories"))
-              .transform_keys { |date| date.strftime("%d/%m/%Y") }
+              .transform_keys { |date| date.strftime("%m/%d/%Y") }
   end
 
   def total_in_grams(key_item:, date_range: Time.current.beginning_of_day..Time.current.end_of_day)

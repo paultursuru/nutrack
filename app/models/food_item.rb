@@ -2,9 +2,9 @@ class FoodItem < ApplicationRecord
   belongs_to :user
   # validates :name, presence: true
   # validates :quantity, presence: true
-  validate :validate_description_or_nutrition_label
+  validates :description, presence: true
 
-  after_save :enrich_from_description_later, if: :enrichment_fields_changed?
+  after_save :enrich_from_description_later, if: :description_previously_changed?
 
   broadcasts_refreshes_to ->(food_item) { [ food_item.user, "food_items" ] }
 
@@ -12,7 +12,7 @@ class FoodItem < ApplicationRecord
     if nutrition_data&.key?(method_name.to_s)
       nutrition_data[method_name.to_s]
     else
-      0
+      super
     end
   end
 
