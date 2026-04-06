@@ -15,8 +15,7 @@ class NutritionCoachJob < ApplicationJob
       tables: true, fenced_code_blocks: true, autolink: true
     )
     Turbo::StreamsChannel.broadcast_update_to(stream_name, target: "mistral-recap", html: "")
-    chat = RubyLLM.chat(model: "mistral-small-latest")
-    chat.ask(build_prompt(food_items, user)) do |chunk|
+    NutritionCoachAgent.new.ask(build_prompt(food_items, user)) do |chunk|
       next if chunk.content.blank?
       accumulated << chunk.content
       now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -52,8 +51,6 @@ class NutritionCoachJob < ApplicationJob
 
       Repas des 30 derniers jours :
       #{items_summary}
-
-      Analyse ces repas et donne un bilan nutritionnel personnalisé.
     PROMPT
   end
 end

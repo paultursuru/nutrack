@@ -1,5 +1,5 @@
-<%= turbo_stream_from [Current.user, "nutrition_coach"] %>
 <%= turbo_frame_tag "main_content" do %>
+<%= turbo_stream_from [Current.user, "nutrition_coach"] %>
   <%= link_to '← Back', root_path, target: "_top", class: "mb-2" %>
   <div class="bg-white rounded-xl shadow-md p-4">
     <div class="flex justify-between items-center mb-4">
