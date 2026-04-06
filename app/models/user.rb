@@ -5,10 +5,15 @@ class User < ApplicationRecord
 
   enum :activity_level, [ :sedentary, :light, :moderate, :heavy, :very_heavy ]
   enum :gender, [ :male, :female ]
+  enum :goal, [ :weight_loss, :muscle_gain, :maintenance ]
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
   validates :first_name, :last_name, presence: true
+
+  PROFILE_FIELDS = %w[weight height birth_date activity_level gender goal].freeze
+
+  after_commit :regenerate_nutritional_needs, if: :profile_changed?
 
   def full_name
     "#{first_name} #{last_name}"
@@ -49,19 +54,20 @@ class User < ApplicationRecord
     metabolic_base * metabolic_base_factor
   end
 
-  #   Calculer votre Métabolisme de Base (MB) : C'est l'énergie nécessaire au repos complet pour maintenir vos fonctions vitales. La formule la plus utilisée est la formule de Mifflin-St Jeor :
-  #   Hommes : (10 × poids en kg) + (6,25 × taille en cm) - (5 × âge en ans) + 5
-  #   Femmes : (10 × poids en kg) + (6,25 × taille en cm) - (5 × âge en ans) - 161
+  def daily_needs(key_item:)
+    return 0 if nutritional_needs.blank?
+    return daily_caloric_needs if key_item == :calories
 
-  # Appliquer le coefficient d'activité : Multipliez votre Métabolisme de Base par un facteur selon votre niveau d'activité physique :
-  #   Sédentaire (peu ou pas d'exercice) : × 1,2
-  #   Légerement actif (exercice léger 1-3 jours/semaine) : × 1,375
-  #   Modérément actif (exercice modéré 3-5 jours/semaine) : × 1,55
-  #   Très actif (exercice intense 6-7 jours/semaine) : × 1,725
-  #   Extrêmement actif (travail physique ou entraînement double) : × 1,9
+    (nutritional_needs[key_item.to_s + "_min"] + nutritional_needs[key_item.to_s + "_max"]) / 2
+  end
 
-  # Exemple concret : Pour un homme de 30 ans, 180 cm, 80 kg, avec une activité modérée :
+  private
 
-  # MB = (10 × 80) + (6,25 × 180) - (5 × 30) + 5 = 800 + 1125 - 150 + 5 = 1780 kcal
-  # Besoin journalier = 1780 × 1,55 = 2759 kcal
+  def profile_changed?
+    PROFILE_FIELDS.any? { |field| saved_change_to_attribute?(field) }
+  end
+
+  def regenerate_nutritional_needs
+    GenerateNutritionalNeedsJob.perform_later(id)
+  end
 end

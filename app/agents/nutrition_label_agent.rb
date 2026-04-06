@@ -24,5 +24,13 @@ class NutritionLabelAgent < RubyLLM::Agent
     number  :fiber, description: "Fibres (mg/100g)"
     number  :sugar, description: "Sucres (mg/100g)"
     number  :salt, description: "Sel (mg/100g)"
+    number  :iron, description: "Fer (mg/100g)"
+    number  :potassium, description: "Potassium (mg/100g)"
+    number  :calcium, description: "Calcium (mg/100g)"
+    number  :magnesium, description: "Magnésium (mg/100g)"
+    number  :zinc, description: "Zinc (mg/100g)"
+    number  :vitamin_a, description: "Vitamine A (mg/100g) — 1µg = 0.001mg"
+    number  :vitamin_c, description: "Vitamine C (mg/100g)"
+    number  :vitamin_b1, description: "Vitamine B1 (mg/100g)"
   end
 end

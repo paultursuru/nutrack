@@ -25,6 +25,6 @@ class PagesController < ApplicationController
 
   private
     def caloric_profile_params
-      params.expect(user: [ :weight, :height, :birth_date, :activity_level, :gender ])
+      params.expect(user: [ :weight, :height, :birth_date, :activity_level, :gender, :goal ])
     end
 end

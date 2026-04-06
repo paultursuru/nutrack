@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_04_131811) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_06_144208) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -134,8 +134,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_04_131811) do
     t.string "email_address", null: false
     t.string "first_name", null: false
     t.integer "gender"
+    t.integer "goal"
     t.integer "height"
     t.string "last_name", null: false
+    t.jsonb "nutritional_needs", default: {}
     t.string "password_digest", null: false
     t.datetime "updated_at", null: false
     t.integer "weight"

@@ -1,49 +1,88 @@
-<div class="w-3/4 space-y-4">
-  <h2 class="text-2xl font-bold mb-4 text-white">Nutrition Summary</h2>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        <p class="text-md font-bold text-blue-500 px-4 py-2 bg-blue-100">Daily caloric needs</p>
-        <p class="text-xl font-bold px-4 py-2"><%= Current.user.daily_caloric_needs %> kcal</p>
-      </div>
-      <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        <p class="text-md font-bold text-green-500 px-4 py-2 bg-green-100">Daily caloric intake</p>
-        <p class="text-xl font-bold px-4 py-2"><%= nutrition_summary.calories_today %> kcal</p>
-      </div>
-      <div class="bg-white rounded-xl shadow-md overflow-hidden">
-        <p class="text-md font-bold text-red-500 px-4 py-2 bg-red-100">Daily caloric deficit</p>
-        <p class="text-xl font-bold px-4 py-2"><%= Current.user.daily_caloric_needs - nutrition_summary.calories_today %> kcal</p>
-      </div>
-    </div>
-    <div class="bg-white rounded-xl shadow-md overflow-hidden">
-      <p class="text-md font-bold text-violet-500 px-4 py-2 bg-violet-100">Calories last 3 days</p>
-      <div class="flex flex-col gap-1 px-4 py-2">
-        <p class="text-sm text-gray-500">Today: <%= nutrition_summary.calories_today %> kcal</p>
-        <p class="text-sm text-gray-500">Yesterday: <%= nutrition_summary.calories_yesterday %> kcal</p>
-        <p class="text-sm text-gray-500">Two days ago: <%= nutrition_summary.calories_two_days_ago %> kcal</p>
-        <p class="text-sm text-gray-500 mt-2 border-t border-gray-400 pt-2">Total: <%= nutrition_summary.last_three_days_summary %> kcal</p>
-        <p class="text-sm text-gray-500">Average: <%= nutrition_summary.last_three_days_average %> kcal/day</p>
-      </div>
-    </div>
-    <div class="bg-white rounded-xl shadow-md overflow-hidden">
-      <p class="text-md font-bold text-gray-500 px-4 py-2 bg-gray-100">Total</p>
-      <div class="flex flex-col gap-1 px-4 py-2">
-        <p class="text-sm text-gray-500">Total calories: <%= adapt_unit(:calories, nutrition_summary.total(key_item: :calories)) %></p>
-        <p class="text-sm text-gray-500">Total proteins: <%= adapt_unit(:proteins, nutrition_summary.total_in_grams(key_item: :proteins)) %></p>
-        <p class="text-sm text-gray-500">Total carbohydrates: <%= adapt_unit(:carbohydrates, nutrition_summary.total_in_grams(key_item: :carbohydrates)) %></p>
-        <p class="text-sm text-gray-500">Total fat: <%= adapt_unit(:fat, nutrition_summary.total_in_grams(key_item: :fat)) %></p>
-        <p class="text-sm text-gray-500">Total saturated fat: <%= adapt_unit(:saturated_fat, nutrition_summary.total_in_grams(key_item: :saturated_fat)) %></p>
-        <p class="text-sm text-gray-500">Total fiber: <%= adapt_unit(:fiber, nutrition_summary.total_in_grams(key_item: :fiber)) %></p>
-        <p class="text-sm text-gray-500">Total sugar: <%= adapt_unit(:sugar, nutrition_summary.total_in_grams(key_item: :sugar)) %></p>
-        <p class="text-sm text-gray-500">Total salt: <%= adapt_unit(:salt, nutrition_summary.total_in_grams(key_item: :salt)) %></p>
-        <p class="text-sm text-gray-500">Total iron: <%= adapt_unit(:iron, nutrition_summary.total(key_item: :iron)) %></p>
-        <p class="text-sm text-gray-500">Total calcium: <%= adapt_unit(:calcium, nutrition_summary.total(key_item: :calcium)) %></p>
-        <p class="text-sm text-gray-500">Total potassium: <%= adapt_unit(:potassium, nutrition_summary.total(key_item: :potassium)) %></p>
-        <p class="text-sm text-gray-500">Total vitamin A: <%= adapt_unit(:vitamin_a, nutrition_summary.total(key_item: :vitamin_a)) %></p>
-        <p class="text-sm text-gray-500">Total vitamin C: <%= adapt_unit(:vitamin_c, nutrition_summary.total(key_item: :vitamin_c)) %></p>
-      </div>
+<div class="w-3/4 space-y-4"
+     data-controller="tabs"
+     data-tabs-active-class="text-violet-500 bg-violet-200 rounded-lg"
+     data-tabs-inactive-class="text-white">
+  <div class="flex gap-4 items-center mb-4">
+    <h2 class="text-lg cursor-pointer font-bold hover:text-violet-500 transition-all duration-100 px-3 py-1"
+        data-tabs-target="tabTodayButton"
+        data-action="click->tabs#showTabToday">Nutrition Today</h2>
+    <h2 class="text-lg cursor-pointer font-bold hover:text-violet-500 transition-all duration-100 px-3 py-1"
+        data-tabs-target="tabLast3DaysButton"
+        data-action="click->tabs#showTabLast3Days">Nutrition Last 3 Days</h2>
+    <h2 class="text-lg cursor-pointer font-bold hover:text-violet-500 transition-all duration-100 px-3 py-1"
+        data-tabs-target="tabLast30DaysButton"
+        data-action="click->tabs#showTabLast30Days">Nutrition Last 30 Days</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-tabs-target="tabToday">
+    <div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% %i[calories proteins carbohydrates salt fat fiber].each do |nutrient| %>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <p class="text-md font-bold text-blue-500 px-4 py-2 bg-blue-100"> <%= emoji_for_nutrient(nutrient) %> <%= nutrient.to_s.humanize %></p>
+          <div class="grid grid-cols-3 items-center justify-between px-4 py-2">
+            <div class="text-gray-500 text-center border-r border-gray-400">
+              <p class="text-xs">Needed daily</p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.needs_today(key_item: nutrient)) %></p>
+            </div>
+            <div class="text-green-500 text-center border-r border-gray-400">
+              <p class="text-sm">Intake</p>
+              <p class="text-lg font-bold"><%= adapt_unit(nutrient, nutrition_summary.intake_today(key_item: nutrient)) %></p>
+            </div>
+            <div class="text-red-500 text-center">
+              <p class="text-xs"><%= nutrition_summary.difference_today(key_item: nutrient).positive? ? "Excess" : "Missing" %></p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.difference_today(key_item: nutrient)) %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
     </div>
   </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-tabs-target="tabLast3Days">
+    <div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% %i[calories proteins carbohydrates salt fat fiber].each do |nutrient| %>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <p class="text-md font-bold text-blue-500 px-4 py-2 bg-blue-100"> <%= emoji_for_nutrient(nutrient) %> <%= nutrient.to_s.humanize %></p>
+          <div class="grid grid-cols-3 items-center justify-between px-4 py-2">
+            <div class="text-gray-500 text-center border-r border-gray-400">
+              <p class="text-xs">Needed daily</p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.needs_today(key_item: nutrient) * 3) %></p>
+            </div>
+            <div class="text-green-500 text-center border-r border-gray-400">
+              <p class="text-sm">Intake</p>
+              <p class="text-lg font-bold"><%= adapt_unit(nutrient, nutrition_summary.last_three_days_intake(key_item: nutrient)) %></p>
+            </div>
+            <div class="text-red-500 text-center">
+              <p class="text-xs"><%= nutrition_summary.last_three_days_difference(key_item: nutrient).positive? ? "Excess" : "Missing" %></p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.last_three_days_difference(key_item: nutrient)) %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-tabs-target="tabLast30Days">
+    <div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% %i[calories proteins carbohydrates salt fat fiber].each do |nutrient| %>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <p class="text-md font-bold text-blue-500 px-4 py-2 bg-blue-100"> <%= emoji_for_nutrient(nutrient) %> <%= nutrient.to_s.humanize %></p>
+          <div class="grid grid-cols-3 items-center justify-between px-4 py-2">
+            <div class="text-gray-500 text-center border-r border-gray-400">
+              <p class="text-xs">Needed daily</p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.needs_today(key_item: nutrient) * 30) %></p>
+            </div>
+            <div class="text-green-500 text-center border-r border-gray-400">
+              <p class="text-sm">Intake</p>
+              <p class="text-lg font-bold"><%= adapt_unit(nutrient, nutrition_summary.last_30_days_intake(key_item: nutrient)) %></p>
+            </div>
+            <div class="text-red-500 text-center">
+              <p class="text-xs"><%= nutrition_summary.last_30_days_difference(key_item: nutrient).positive? ? "Excess" : "Missing" %></p>
+              <p class="text-sm font-bold"><%= adapt_unit(nutrient, nutrition_summary.last_30_days_difference(key_item: nutrient)) %></p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
 
   <div class="bg-white rounded-md p-4 shadow-md">
     <p class="text-sm text-gray-500 mb-2">Calories per day last 30 days:</p>
