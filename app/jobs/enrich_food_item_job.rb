@@ -22,6 +22,11 @@ class EnrichFoodItemJob < ApplicationJob
     quantity = data["quantity"].to_i
     nutrition_data = extract_nutrition(ciqual_results, data["ciqual_item_index"], quantity)
 
+    # Fallback sur NutritionLabelAgent -> texte généré par le LLM - risque d'halucinations
+    if nutrition_data.empty?
+      nutrition_data = estimate_nutrition(data["name"], quantity)
+    end
+
     food_item.update!(
       name: data["name"],
       quantity: quantity,
@@ -56,6 +61,15 @@ class EnrichFoodItemJob < ApplicationJob
     return {} unless chosen
 
     NutrientConverter.new(ciqual_nutrients: chosen, quantity: quantity).convert
+  end
+
+  def estimate_nutrition(food_name, quantity)
+    response = NutritionLabelAgent.new.ask(
+      "Estime les valeurs nutritionnelles de : #{food_name}, quantité : #{quantity}g"
+    )
+    data = response.content
+    ratio = quantity / 100.0
+    data.except("name", "quantity").transform_values { |v| (v.to_f * ratio).round(4) }
   end
 
   def build_label_prompt(food_item)
