@@ -5,7 +5,7 @@ class FoodItem < ApplicationRecord
   validates :description, presence: true
 
   after_save :enrich_from_description_later, if: :description_previously_changed?
-  after_create :set_consumation_date, if: :consumation_date_nil?
+  before_save :set_consumation_date, if: :consumation_date_nil?
 
   broadcasts_refreshes_to ->(food_item) { [ food_item.user, "food_items" ] }
 
@@ -38,7 +38,7 @@ class FoodItem < ApplicationRecord
   end
 
   def set_consumation_date
-    self.update!(consumation_date: created_at)
+    self.consumation_date = Time.current
   end
 
   def consumation_date_nil?
