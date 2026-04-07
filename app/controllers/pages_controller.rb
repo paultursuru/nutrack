@@ -1,6 +1,6 @@
 class PagesController < ApplicationController
   def home
-    @food_items = Current.user.food_items.order(created_at: :desc)
+    @food_items = Current.user.food_items.order(consumation_date: :desc)
     @nutrition_summary = NutritionSummary.new(food_items: @food_items)
     @daily_caloric_needs = Current.user.daily_caloric_needs
   end
@@ -12,7 +12,7 @@ class PagesController < ApplicationController
   def update_caloric_profile
     @user = Current.user
     if @user.update(caloric_profile_params)
-      @food_items = Current.user.food_items.order(created_at: :desc)
+      @food_items = Current.user.food_items.order(consumation_date: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream { render "shared/refresh_main" }
@@ -25,6 +25,6 @@ class PagesController < ApplicationController
 
   private
     def caloric_profile_params
-      params.expect(user: [ :weight, :height, :birth_date, :activity_level, :gender, :goal ])
+      params.require(:user).permit(:weight, :height, :birth_date, :activity_level, :gender, :goal)
     end
 end

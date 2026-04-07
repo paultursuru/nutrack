@@ -1,9 +1,10 @@
 module FoodItemsHelper
   MICRO_NUTRIENTS = %w[
     iron calcium magnesium phosphorus potassium copper zinc selenium iodine
-    vitamin_a vitamin_c vitamin_b1 vitamin_b2 vitamin_b3 vitamin_b5
-    vitamin_b6 vitamin_b7 vitamin_b9 vitamin_b12 vitamin_d vitamin_e vitamin_k1
-    cholesterol sodium manganese retinol beta_carotene folic_acid
+    retinol beta_carotene vitamin_d2 vitamin_d3 alpha_tocopherol vitamin_k1
+    vitamin_c vitamin_b1 vitamin_b2 vitamin_b3 vitamin_b5
+    vitamin_b6 vitamin_b7 vitamin_b9 vitamin_b12
+    cholesterol sodium manganese folic_acid
   ].to_set.freeze
 
   def adapt_unit(key, value_in_mg)

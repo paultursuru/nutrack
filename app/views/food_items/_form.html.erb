@@ -4,6 +4,12 @@
       <%= form.label :description, "Hey #{Current.user.first_name}, what did you eat?", class: "italic p-2 border-b border-violet-500 bg-violet-100 text-violet-500" %>
       <%= form.text_area :description, autocomplete: "description", class: "p-2 bg-white h-54 inner-shadow resize-none overflow-y-auto focus:outline-none", placeholder: "Describe your food like \"200g basmati rice cooked\", Optionally you can copy paste nutrition data too !" %>
     </div>
+    <% if !food_item.new_record? %>
+      <div class="flex flex-col w-full">
+        <%= form.label :consumation_date, "Consumption date" %>
+        <%= form.datetime_field :consumation_date, autocomplete: "consumation_date", class: "p-2 bg-white border-2 border-gray-300 rounded-md", placeholder: "e.g. 2026-04-07 12:00:00" %>
+      </div>
+    <% end %>
     <div class="flex gap-2">
       <%= form.submit food_item.new_record? ? "Add food item" : "Update food item", class: "bg-violet-400 hover:bg-violet-500 transition-all duration-300 text-white px-4 py-2 w-full" %>
       <%= link_to "Cancel", root_path, class: "bg-gray-500 text-white rounded-md p-2", data: { turbo_frame: "_top" } unless food_item.new_record? %>

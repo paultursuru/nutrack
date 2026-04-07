@@ -35,7 +35,7 @@ class NutritionSummary
     @food_items
       .unscope(:order)
       .where(created_at: 30.days.ago..Time.current)
-      .group_by_day(:created_at)
+      .group_by_day(:consumation_date)
       .sum(nutrition_sql("calories"))
       .transform_keys { |date| date.strftime("%m/%d/%Y") }
   end
@@ -43,7 +43,7 @@ class NutritionSummary
   private
 
   def total(key_item:, date_range:)
-    @food_items.where(created_at: date_range).sum(nutrition_sql(key_item)).round(2)
+    @food_items.where(consumation_date: date_range).sum(nutrition_sql(key_item)).round(2)
   end
 
   def nutrition_sql(key)

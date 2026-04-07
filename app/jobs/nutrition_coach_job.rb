@@ -26,6 +26,8 @@ class NutritionCoachJob < ApplicationJob
     end
     # Broadcast final avec le texte complet
     broadcast_markdown(stream_name, markdown, accumulated)
+    user.update!(last_coaching: accumulated)
+    user.update!(last_coaching_at: Time.current)
   end
 
   private
@@ -41,12 +43,15 @@ class NutritionCoachJob < ApplicationJob
   def build_prompt(food_items, user)
     items_summary = food_items.map do |item|
       nutrients = item.nutrition_data&.map { |k, v| "#{k}: #{v}" }&.join(", ")
-      "- #{item.name.presence || item.description.presence&.truncate(10)} (#{item.quantity}g, #{item.created_at.to_date}) : #{nutrients}"
+      "- #{item.name} (#{item.quantity}g, #{item.consumation_date.strftime("%m/%d/%Y")}) : #{nutrients}"
     end.join("\n")
 
     <<~PROMPT
       Profil utilisateur :
-      - Besoins caloriques journaliers : #{user.daily_caloric_needs} kcal
+      - Besoins caloriques journaliers : #{user.daily_caloric_needs} kcal (méthode de calcul : poids x 10 + taille x 6.25 - âge x 5 + 5 pour les hommes, poids x 10 + taille x 6.25 - âge x 5 - 161 pour les femmes)
+      - Facteur d'activité physique : #{user.metabolic_base_factor} (sédentaire x 1.2, léger x 1.375, modéré x 1.55, intense x 1.725, très intense x 1.9)
+      - Détails : #{user.weight} kg, #{user.height} cm, #{user.age} ans, #{user.gender}, #{user.activity_level}, #{user.goal}
+      - Profil nutritionnel : #{user.nutritional_needs}
       - Recapitulatif kcal par jour (les dates sont au format mm/dd/yyyy) : #{NutritionSummary.new(food_items: food_items).calories_per_day_last_30_days}#{' '}
 
       Repas des 30 derniers jours :

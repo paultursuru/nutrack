@@ -8,7 +8,9 @@ class NutrientConverter
     "Energy, Regulation EU No 1169/2011 (kJ/100g)",
     "Energy, N x Jones' factor, with fibres (kJ/100g)",
     "Energy, N x Jones' factor, with fibres (kcal/100g)",
-    "Protein, crude, N x 6.25 (g/100g)"
+    "Protein, crude, N x 6.25 (g/100g)",
+    "Vitamin A activity, retinol equivalent (µg/100mg)",
+    "Vitamin D (µg/100g)"
   ].freeze
 
   KEY_MAPPING = {
@@ -58,10 +60,8 @@ class NutrientConverter
     "FA 20:5 5c,8c,11c,14c,17c (n-3) EPA (g/100g)"            => "omega3_epa",
     "FA 22:6 4c,7c,10c,13c,16c,19c (n-3) DHA (g/100g)"        => "omega3_dha",
     "Cholesterol (mg/100g)"                                   => "cholesterol",
-    "Vitamin A activity, retinol equivalent (µg/100mg)"       => "vitamin_a",
     "Retinol (µg/100g)"                                       => "retinol",
     "Beta-carotene (µg/100g)"                                 => "beta_carotene",
-    "Vitamin D (µg/100g)"                                     => "vitamin_d",
     "Vitamin D2 (ergocalciferol) (µg/100g)"                   => "vitamin_d2",
     "Vitamin D3 (cholecalciferol) (µg/100g)"                  => "vitamin_d3",
     "Vitamin K1 (µg/100g)"                                    => "vitamin_k1",
@@ -74,7 +74,7 @@ class NutrientConverter
     "Vitamin B9 or total folates (µg/100g)"                   => "vitamin_b9",
     "Vitamin B12 (µg/100g)"                                   => "vitamin_b12",
     "Folic acid (enrichment) (µg/100g)"                       => "folic_acid",
-    "Alpha-tocopherol (vitamine E)(mg/100g)"                  => "vitamin_e",
+    "Alpha-tocopherol (vitamine E)(mg/100g)"                  => "alpha_tocopherol",
     "Alcohol (g/100g)"                                        => "alcohol",
     "Organic acids (g/100g)"                                  => "organic_acids"
   }.freeze

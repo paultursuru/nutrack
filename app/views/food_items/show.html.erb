@@ -12,7 +12,11 @@
     </div>
     <div class="text-md text-gray-500 mb-2">
       <span class="font-bold text-gray-500">Nutrition data:</span>
-      <% @food_item.nutrition_data&.sort_by { |key, value| value }.reverse.each do |key, value| %>
+      <div class="flex justify-between border-b border-gray-200 pb-1">
+        <span class="text-sm text-gray-500">Calories</span>
+        <span class="text-sm text-gray-500 font-bold"><%= adapt_unit("calories", @food_item.nutrition_data["calories"]) %></span>
+      </div>
+      <% @food_item.nutrition_data.except("calories").sort_by { |key, value| value }.reverse.each do |key, value| %>
         <div class="flex justify-between border-b border-gray-200 pb-1">
           <span class="text-sm text-gray-500"><%= key.humanize %></span>
           <span class="text-sm text-gray-500"><%= adapt_unit(key, value) %></span>

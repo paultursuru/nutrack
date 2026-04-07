@@ -7,7 +7,7 @@
     <% end %>
     <div class="flex justify-between items-center gap-2 px-4">
       <span class="text-sm font-bold text-gray-700"><%= food_item.quantity.presence %> g</span>
-      <span class="text-sm text-gray-700"><%= food_item.created_at.strftime("%d/%m/%Y") %></span>
+      <span class="text-sm text-gray-700"><%= food_item.consumation_date.strftime("%d/%m/%Y") %></span>
     </div>
   </div>
   <div class="flex flex-col border-t border-gray-200 pt-2 overflow-y-scroll px-4 mb-4 group-hover:mb-12">

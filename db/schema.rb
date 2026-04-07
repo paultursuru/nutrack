@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_06_144208) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_07_060810) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,6 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_06_144208) do
   end
 
   create_table "food_items", force: :cascade do |t|
+    t.datetime "consumation_date"
     t.datetime "created_at", null: false
     t.text "description"
     t.string "name"
@@ -136,6 +137,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_06_144208) do
     t.integer "gender"
     t.integer "goal"
     t.integer "height"
+    t.text "last_coaching"
+    t.datetime "last_coaching_at"
     t.string "last_name", null: false
     t.jsonb "nutritional_needs", default: {}
     t.string "password_digest", null: false

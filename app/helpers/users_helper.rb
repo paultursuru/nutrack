@@ -19,4 +19,21 @@ module UsersHelper
   def activity_level_options
     User.activity_levels.keys.map { |key| [ activity_level_label(key), key ] }
   end
+
+  def goal_options
+    User.goals.keys.map { |key| [ goal_label(key), key ] }
+  end
+
+  def goal_label(goal)
+    case goal
+    when "weight_loss"
+      "Weight loss"
+    when "muscle_gain"
+      "Muscle gain"
+    when "maintenance"
+      "Maintenance"
+    else
+      goal
+    end
+  end
 end

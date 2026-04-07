@@ -3,10 +3,17 @@
   <%= link_to '← Back', root_path, target: "_top", class: "mb-2 text-white hover:text-gray-300 transition-all duration-100" %>
   <div class="bg-white rounded-xl shadow-md p-4 mt-4">
     <div class="flex justify-between items-center mb-4">
-      <div class="text-2xl font-bold">Last 30 days food recap</div>
-      <%= button_to "Analyser", recap_food_items_path, 
+      <div class="text-2xl font-bold">Coaching</div>
+      <%= button_to "Analyze my nutrition", recap_food_items_path, 
             class: "bg-fuchsia-500 hover:bg-fuchsia-600 text-white rounded-md px-4 py-2" %>
     </div>
-    <div id="mistral-recap" class="prose prose-sm max-w-none text-gray-700"></div>
+    <div id="mistral-recap" class="prose prose-sm max-w-none text-gray-700">
+      <% if Current.user.last_coaching.present? %>
+        <p class="text-gray-400 text-sm">Generated at <%= Current.user.last_coaching_at.strftime("%d/%m/%Y %H:%M") %></p>
+        <%= render_markdown(Current.user.last_coaching) %>
+      <% else %>
+        <p class="text-gray-400">No coaching generated yet.</p>
+      <% end %>
+    </div>
   </div>
 <% end %>

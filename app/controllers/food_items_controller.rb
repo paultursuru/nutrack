@@ -1,6 +1,6 @@
 class FoodItemsController < ApplicationController
   def index
-    @food_items = Current.user.food_items.order(created_at: :desc)
+    @food_items = Current.user.food_items.order(consumation_date: :desc)
     @nutrition_summary = NutritionSummary.new(food_items: @food_items)
   end
 
@@ -20,7 +20,7 @@ class FoodItemsController < ApplicationController
   def create
     @food_item = Current.user.food_items.new(food_item_params)
     if @food_item.save
-      @food_items = Current.user.food_items.order(created_at: :desc)
+      @food_items = Current.user.food_items.order(consumation_date: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream { render "shared/refresh_main" }
@@ -38,7 +38,7 @@ class FoodItemsController < ApplicationController
   def update
     @food_item = Current.user.food_items.find(params[:id])
     if @food_item.update(food_item_params)
-      @food_items = Current.user.food_items.order(created_at: :desc)
+      @food_items = Current.user.food_items.order(consumation_date: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream { render "shared/refresh_main" }
@@ -52,7 +52,7 @@ class FoodItemsController < ApplicationController
   def destroy
     @food_item = Current.user.food_items.find(params[:id])
     if @food_item.destroy
-      @food_items = Current.user.food_items.order(created_at: :desc)
+      @food_items = Current.user.food_items.order(consumation_date: :desc)
       @nutrition_summary = NutritionSummary.new(food_items: @food_items)
       respond_to do |format|
         format.turbo_stream { render "shared/refresh_main" }
@@ -66,6 +66,6 @@ class FoodItemsController < ApplicationController
 
   private
     def food_item_params
-      params.expect(food_item: [ :description, :nutrition_label ])
+      params.require(:food_item).permit(:description, :nutrition_label, :consumation_date)
     end
 end
