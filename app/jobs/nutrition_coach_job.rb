@@ -53,9 +53,8 @@ class NutritionCoachJob < ApplicationJob
       - Détails : #{user.weight} kg, #{user.height} cm, #{user.age} ans, #{user.gender}, #{user.activity_level}, #{user.goal}
       - Profil nutritionnel : #{user.nutritional_needs}
       - Recapitulatif kcal par jour (les dates sont au format mm/dd/yyyy) : #{NutritionSummary.new(food_items: food_items).calories_per_day_last_30_days}#{' '}
-
-      Repas des 30 derniers jours :
-      #{items_summary}
+      - Ignore les informations concernant les repas du jour en cours : #{Time.current.strftime("%m/%d/%Y")} -> propose plutôt des suggestions pour ce jour-là.
+      - Repas des 30 derniers jours : #{items_summary}
     PROMPT
   end
 end

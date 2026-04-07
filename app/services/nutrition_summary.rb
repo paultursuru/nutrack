@@ -34,7 +34,7 @@ class NutritionSummary
   def calories_per_day_last_30_days
     @food_items
       .unscope(:order)
-      .where(created_at: 30.days.ago..Time.current)
+      .where(consumation_date: 30.days.ago..Date.today.beginning_of_day)
       .group_by_day(:consumation_date)
       .sum(nutrition_sql("calories"))
       .transform_keys { |date| date.strftime("%m/%d/%Y") }
