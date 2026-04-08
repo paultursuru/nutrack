@@ -1,8 +1,8 @@
 <%= form_with model: food_item, url: food_item.new_record? ? food_items_path : food_item_path(food_item) do |form| %>
-  <div class="flex flex-col rounded-xl bg-white shadow-md overflow-hidden mb-4">
+  <div class="flex flex-col rounded-xl bg-white shadow-md overflow-hidden">
     <div class="flex flex-col w-full">
-      <%= form.label :description, "Hey #{Current.user.first_name}, what did you eat?", class: "italic p-2 border-b border-violet-500 bg-violet-100 text-violet-500" %>
-      <%= form.text_area :description, autocomplete: "description", class: "p-2 bg-white h-54 inner-shadow resize-none overflow-y-auto focus:outline-none", placeholder: "Describe your food like \"200g basmati rice cooked\", Optionally you can copy paste nutrition data too !" %>
+      <%= form.label :description, food_item.new_record? ? "Hey #{Current.user.first_name}, what did you eat?" : "Edit your food item", class: "italic p-2 border-b border-violet-500 bg-violet-100 text-violet-500" %>
+      <%= form.text_area :description, autocomplete: "description", class: "p-2 bg-white h-54 inner-shadow resize-none overflow-y-auto focus:outline-none", placeholder: food_item.new_record? ? "Describe your food like \"200g basmati rice cooked\", Optionally you can copy paste nutrition data too !" : "Edit your food item description" %>
     </div>
     <% if !food_item.new_record? %>
       <div class="flex flex-col w-full">
@@ -15,4 +15,4 @@
       <%= link_to "Cancel", root_path, class: "bg-gray-500 text-white rounded-md p-2", data: { turbo_frame: "_top" } unless food_item.new_record? %>
     </div>
   </div>
-  <% end %>
+<% end %>

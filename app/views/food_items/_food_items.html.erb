@@ -2,7 +2,9 @@
   <div class="flex justify-between items-center mb-4 py-1">
     <h2 class="text-lg font-bold text-white">Food Items</h2>
   </div>
-  <%= render 'food_items/form', food_item: FoodItem.new %>
+  <div class="mb-4">
+    <%= render 'food_items/form', food_item: FoodItem.new %>
+  </div>
 
   <% if food_items.empty? %>
     <p class="text-gray-500">No food items found</p>
