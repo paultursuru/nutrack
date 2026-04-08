@@ -1,4 +1,17 @@
 class FoodItem < ApplicationRecord
+  MACRO_NUTRIENTS = %w[calories proteins carbohydrates fat saturated_fat fiber sugar salt].to_set.freeze
+
+  MICRO_NUTRIENTS = %w[
+    iron calcium magnesium phosphorus potassium copper zinc selenium iodine
+    retinol beta_carotene vitamin_d2 vitamin_d3 alpha_tocopherol vitamin_k1
+    vitamin_c vitamin_b1 vitamin_b2 vitamin_b3 vitamin_b5
+    vitamin_b6 vitamin_b7 vitamin_b9 vitamin_b12
+    cholesterol sodium manganese folic_acid
+  ].to_set.freeze
+
+  NUTRITION_KEYS = (MACRO_NUTRIENTS + MICRO_NUTRIENTS).freeze
+
+
   belongs_to :user
   # validates :name, presence: true
   # validates :quantity, presence: true
