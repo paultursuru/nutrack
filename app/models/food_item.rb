@@ -11,7 +11,6 @@ class FoodItem < ApplicationRecord
 
   NUTRITION_KEYS = (MACRO_NUTRIENTS + MICRO_NUTRIENTS).freeze
 
-
   belongs_to :user
   # validates :name, presence: true
   # validates :quantity, presence: true
