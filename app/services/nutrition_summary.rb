@@ -36,7 +36,7 @@ class NutritionSummary
       .unscope(:order)
       .where(consumation_date: 30.days.ago..Date.today.beginning_of_day)
       .group_by_day(:consumation_date)
-      .sum(nutrition_sql("calories"))
+      .sum(nutrition_sql("calories")) # The calories are stored in the nutrition_data
       .transform_keys { |date| date.strftime("%m/%d/%Y") }
   end
 
@@ -50,6 +50,7 @@ class NutritionSummary
     sanitized = key.to_s
     raise ArgumentError, "Invalid nutrition key: #{sanitized}" unless FoodItem::NUTRITION_KEYS.include?(sanitized)
 
+    # Avoid SQL injection and still use Arel
     quoted = ActiveRecord::Base.connection.quote_string(sanitized)
     Arel.sql("COALESCE((nutrition_data->>'#{quoted}')::numeric, 0)")
   end
