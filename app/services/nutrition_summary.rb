@@ -49,6 +49,8 @@ class NutritionSummary
   def nutrition_sql(key)
     sanitized = key.to_s
     raise ArgumentError, "Invalid nutrition key: #{sanitized}" unless FoodItem::NUTRITION_KEYS.include?(sanitized)
-    Arel.sql("COALESCE((nutrition_data->>'#{sanitized}')::numeric, 0)")
+
+    quoted = ActiveRecord::Base.connection.quote_string(sanitized)
+    Arel.sql("COALESCE((nutrition_data->>'#{quoted}')::numeric, 0)")
   end
 end
