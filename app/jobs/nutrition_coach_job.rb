@@ -1,4 +1,7 @@
 class NutritionCoachJob < ApplicationJob
+  retry_on RubyLLM::RateLimitError, wait: :exponential_backoff, attempts: 5
+  retry_on RubyLLM::Error, wait: 5.seconds, attempts: 3
+
   BROADCAST_INTERVAL = 0.1 # secondes entre chaque broadcast
 
   def perform(user_id)

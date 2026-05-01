@@ -1,4 +1,5 @@
 class EnrichFoodItemJob < ApplicationJob
+  retry_on RubyLLM::RateLimitError, wait: :exponential_backoff, attempts: 5
   retry_on RubyLLM::Error, wait: 5.seconds, attempts: 3
 
   NUTRITION_KEYWORDS = /\b(kcal|kj|lipides|glucides|protéines|fibres|sel|calories|énergie|graisses?\s+saturées|gras\s+saturés)\b/i

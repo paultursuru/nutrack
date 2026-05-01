@@ -1,4 +1,5 @@
 class GenerateNutritionalNeedsJob < ApplicationJob
+  retry_on RubyLLM::RateLimitError, wait: :exponential_backoff, attempts: 5
   retry_on RubyLLM::Error, wait: 5.seconds, attempts: 3
 
   GOAL_LABELS = {
